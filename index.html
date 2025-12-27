@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lass PR - L’homme de Korhogo</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0f3d2f;color:#fff;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:'Poppins',sans-serif;}
+/* BOUTON RESEAUX */
+.reseaux-btn{
+  display:block; margin:50px auto; padding:15px 35px;
+  font-size:20px; font-weight:700; background:linear-gradient(45deg,#ff7f00,#00ff7f,#ffffff);
+  border:none; border-radius:25px; color:#fff; cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  transition:all 0.4s ease;
+}
+.reseaux-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+  .carousel-wrapper{
+  position:relative;
+  width:100%;
+  max-width:1500px;
+  margin:0 auto;
+  perspective:2500px;
+}
+
+/* LED subtils */
+.led-wrapper span{
+  position:absolute;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 10px rgba(255,255,255,0.3);
+  animation: ledGlow 3s infinite alternate;
+}
+@keyframes ledGlow{
+  0%{opacity:0.2; transform:scale(0.8);}
+  50%{opacity:1; transform:scale(1);}
+  100%{opacity:0.2; transform:scale(0.8);}
+}
+
+/* Position LED autour (cercle subtil) */
+.led-wrapper span:nth-child(1){top:5%; left:20%;}
+.led-wrapper span:nth-child(2){top:5%; left:50%;}
+.led-wrapper span:nth-child(3){top:5%; right:20%;}
+.led-wrapper span:nth-child(4){bottom:5%; left:20%;}
+.led-wrapper span:nth-child(5){bottom:5%; left:50%;}
+.led-wrapper span:nth-child(6){bottom:5%; right:20%;}
+.led-wrapper span:nth-child(7){top:50%; left:5%;}
+.led-wrapper span:nth-child(8){top:50%; right:5%;}
+
+/* Projecteur de thèmes */
+.carousel-theme{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  text-align:center;
+  pointer-events:none;
+  z-index:10;
+}
+
+.carousel-theme span{
+  display:none;
+  font-size:48px;
+  font-weight:700;
+  color:#fff;
+  text-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,255,255,0.6);
+  transition: all 1.5s ease-in-out;
+}
+.carousel-theme span.active{
+  display:block;
+  animation: fadeInTheme 1.5s ease-in-out forwards;
+}
+
+@keyframes fadeInTheme{
+  0%{opacity:0; transform:scale(0.9);}
+  100%{opacity:1; transform:scale(1);}
+}
+
+/* ECRAN RESEAUX */
+.reseaux-screen{
+  display:none; min-height:100vh; background:#0f3d2f; color:#fff;
+  padding:120px 20px 50px 20px;
+}
+.reseaux-screen.active{display:block;}
+.reseaux-header{display:flex; align-items:center; gap:20px; margin-bottom:40px;}
+.reseaux-header h2{font-size:32px; color:#ff7f00;}
+.reseaux-content{
+  display:flex; justify-content:center; gap:50px; flex-wrap:wrap;
+}
+.reseaux-card{
+  display:flex; flex-direction:column; align-items:center; gap:15px;
+  background:rgba(255,255,255,0.05); padding:20px; border-radius:20px;
+  text-decoration:none; color:#fff; width:180px; transition:all 0.4s ease;
+  box-shadow:0 15px 35px rgba(0,0,0,0.5);
+}
+.reseaux-card img{width:100px; height:100px;}
+.reseaux-card p{font-size:18px; font-weight:700; text-align:center;}
+.reseaux-card:hover{
+  transform:scale(1.05) rotateX(5deg);
+  box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+/* HAMBURGER MENU */
+.hamburger-menu{
+  position:fixed; top:0; left:-250px; width:250px; height:100%;
+  background:rgba(0,0,0,0.95); backdrop-filter:blur(8px);
+  transition:left 0.4s ease;
+  z-index:2000; padding-top:100px;
+}
+.hamburger-menu ul{
+  list-style:none; display:flex; flex-direction:column; gap:25px; padding-left:20px;
+}
+.hamburger-menu li{
+  font-size:22px; font-weight:700; color:#fff;
+  cursor:pointer; transition:all 0.3s ease;
+}
+.hamburger-menu li:hover{
+  color:#ff7f00;
+}
+
+/* ABOUT SCREEN */
+.about-screen{
+  display:none; min-height:100vh; background:#0f3d2f; color:#fff;
+  padding:120px 20px 50px 20px;
+}
+.about-screen.active{display:block;}
+.about-header{display:flex; align-items:center; gap:20px; margin-bottom:30px;}
+.about-header h2{font-size:32px; color:#ff7f00;}
+.about-content{max-width:900px; margin:0 auto; font-size:18px; line-height:1.8; text-align:justify; background:rgba(255,255,255,0.05); padding:20px; border-radius:12px;}
+
+
+/* ================= HEADER ================= */
+header{
+  width:100%; position:fixed; top:0; left:0; z-index:1000;
+  background:rgba(0,0,0,0.25); backdrop-filter:blur(8px);
+  display:flex; justify-content:space-between; align-items:center;
+  padding:15px 50px;
+}
+.menu-bars{
+  width:35px; height:25px; display:flex; flex-direction:column;
+  justify-content:space-between; cursor:pointer;
+}
+.menu-bars span{
+  display:block; height:5px; background:#fff; border-radius:3px;
+}
+header h1{
+  font-size:36px; font-weight:900; letter-spacing:3px;
+  background:linear-gradient(45deg,#ff7f00,#ffffff,#00b33c);
+  -webkit-background-clip:text; color:transparent;
+  text-shadow:2px 2px 15px rgba(0,0,0,0.5);
+}
+
+/* ================= HERO / CAROUSEL 3D ================= */
+.hero{
+  min-height:100vh;
+  height:auto;
+  padding-top:120px;
+  padding-bottom:120px;
+}
+.carousel3d{
+  min-height:520px;
+  height:auto;
+  padding-bottom:80px;
+}
+.carousel3d .carousel-track{
+  width:100%; height:100%;
+  position:absolute; top:0; left:0;
+  transform-style:preserve-3d;
+  transition:transform 2s ease;
+}
+.carousel3d img{
+  width:60%; height:70%;
+  object-fit:cover;
+  border-radius:20px;
+  position:absolute;
+  top:15%; left:20%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  transition: transform 1.5s ease, opacity 1.5s ease;
+  opacity:1;
+}
+  .section-wrapper{
+  margin-top:120px;
+  padding-bottom:120px;
+}
+
+/* ================= PROVERBE ================= */
+.proverbe-container{
+  width:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; margin-top:20px;
+}
+.proverbe{
+  font-size:28px;
+  font-weight:600;
+  color:#a29bfe; /* couleur stylée pour les proverbes */
+  text-align:center;
+  margin-bottom:5px;
+  font-style:italic;
+}
+.proverbe-author{
+  font-size:18px;
+  color:#6c5ce7;
+  text-align:center;
+  margin-bottom:40px;
+  text-shadow:0 0 5px rgba(0,0,0,0.5);
+}
+  .proverbe{
+  margin-top:40px;
+  margin-bottom:60px;
+  line-height:1.6;
+}
+
+/* ================= DESCRIPTION LIVRE ================= */
+.livre-section{
+  width:90%; max-width:1200px; margin:20px auto; text-align:center;
+}
+.livre-title{
+  font-size:20px;
+  font-weight:900; color:#ff7f00;
+  border:1.5px solid #ff7f00;
+  display:inline-block;
+  padding:8px 20px; border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.4);
+  margin-bottom:20px;
+}
+.livre-description{
+  font-size:16px;
+  line-height:1.8;
+  color:#fff;
+  margin-bottom:30px;
+  max-width:900px;
+  text-align:center;
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* ================= CHAPITRES ================= */
+.chapitres{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:15px;
+}
+.chapitre{
+  flex:1 1 calc(50% - 15px);
+  max-width:200px;
+  aspect-ratio:1/1;
+  background:linear-gradient(135deg,#ff7f00,#ffffff,#00b33c);
+  border-radius:12px;
+  padding:10px;
+  font-size:16px;
+  font-weight:700;
+  color:#0f3d2f;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 20px rgba(0,0,0,0.35);
+  border:1px solid #fff;
+  transition:all 0.4s ease, transform 0.4s ease;
+  cursor:pointer;
+}
+.chapitre:hover{
+  transform:translateY(-5px) scale(1.03);
+  box-shadow:0 15px 30px rgba(0,0,0,0.5);
+  border-color:#ff7f00;
+}
+
+/* ================= BOUTONS ================= */
+.gallery-btn, .citations-btn{
+  display:inline-block; margin-top:30px;
+  padding:12px 30px;
+  background:linear-gradient(45deg,#ff7f00,#00b33c);
+  color:#fff; font-weight:700; border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.5);
+  transition:all 0.3s ease;
+  cursor:pointer;
+}
+.gallery-btn:hover, .citations-btn:hover{
+  transform:scale(1.05);
+}
+
+/* ================= CHAPITRES ECRANS ================= */
+.chapter-screen, .gallery-screen, .citation-screen{
+  display:none; min-height:100vh;
+  background:#0f3d2f; color:#fff; padding:120px 20px 50px 20px;
+}
+.chapter-screen.active, .gallery-screen.active, .citation-screen.active{display:block;}
+.chapter-header, .gallery-header, .citation-header{
+  display:flex; justify-content:flex-start; align-items:center; gap:20px; margin-bottom:30px;
+}
+.back-btn{
+  display:inline-block; padding:10px 20px;
+  background:linear-gradient(45deg,#ff7f00,#00b33c);
+  border:none; border-radius:12px; color:#fff;
+  font-weight:700; box-shadow:0 5px 15px rgba(0,0,0,0.4);
+  transition:all 0.3s ease;
+}
+.back-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 8px 20px rgba(0,0,0,0.5);
+}
+.chapter-title{
+  font-size:32px; font-weight:900;
+  color:#ff7f00; text-align:left;
+}
+.chapter-text{
+  font-size:18px; line-height:1.8; text-align:justify; max-width:900px; margin:0 auto 30px auto;
+}
+
+/* ================= GALERIE ================= */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.gallery-card{
+  background:linear-gradient(135deg,#ff7f00,#ffffff,#00b33c);
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  transform-style:preserve-3d;
+  transition:all 0.5s ease, transform 0.5s ease;
+}
+.gallery-card:hover{
+  transform:rotateY(10deg) rotateX(5deg) scale(1.05);
+  box-shadow:0 15px 40px rgba(0,0,0,0.7);
+}
+.gallery-card img{
+  width:100%; height:250px; object-fit:cover;
+}
+.gallery-card p{
+  padding:10px; font-size:16px; font-weight:600; text-align:center; color:#0f3d2f;
+}
+
+/* ================= CITATIONS ================= */
+.citation-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.citation-card{
+  background:linear-gradient(135deg,#6c5ce7,#a29bfe);
+  border-radius:15px;
+  padding:15px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.5);
+  transform-style:preserve-3d;
+  transition:all 0.6s ease, transform 0.6s ease;
+}
+.citation-card:hover{
+  transform:rotateY(10deg) rotateX(5deg) scale(1.05);
+  box-shadow:0 15px 35px rgba(0,0,0,0.7);
+}
+.citation-card p{
+  font-size:16px; text-align:center; color:#fff; font-weight:600; margin-bottom:8px;
+}
+.citation-card .author{
+  font-size:14px; text-align:center; color:#ffeaa7; font-weight:700;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  header h1{font-size:28px;}
+  .carousel3d img{width:90%; height:80%;}
+  .proverbe{font-size:22px;}
+  .proverbe-author{font-size:16px;}
+  .livre-title{font-size:18px;padding:6px 18px;}
+  .livre-description{font-size:14px;padding:15px;}
+  .chapitre{flex:1 1 45%; font-size:14px;}
+  .chapter-title{font-size:26px;}
+  .chapter-text{font-size:16px;}
+  .gallery-card img{height:200px;}
+  .citation-card{padding:12px;}
+}
+  @media (max-width: 768px){
+
+  .hero{
+    padding-top:90px;
+    padding-bottom:30px;
+  }
+
+  .carousel3d{
+    height:380px;          /* 🔥 hauteur fixe propre */
+    max-height:380px;
+    perspective:1800px;    /* 🔥 moins profond */
+  }
+
+  .carousel3d img{
+    width:92%;
+    height:80%;
+    top:10%;
+    left:4%;
+    object-fit:contain;
+    border-radius:18px;
+  }
+
+  .section-wrapper{
+    margin-top:25px;
+    gap:18px;
+  }
+
+  .proverbe{
+    font-size:14px;        /* lisible mais compact */
+    margin-top:18px;
+    margin-bottom:25px;
+  }
+}
+  .carousel3d{ overflow:hidden; }
+  /* 🔒 Verrouillage propre de la hauteur */
+html, body{
+  margin:0;
+  padding:0;
+  overflow-x:hidden;
+}
+
+/* Empêche les sections d'ajouter du vide */
+.hero,
+.section-wrapper,
+.carousel3d{
+  max-width:100%;
+  overflow:hidden;
+}
+  @media (max-width:768px){
+  body{
+    min-height:100vh;
+    overflow-y:auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="menu-bars">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <h1>Lass PR</h1>
+</header>
+<!-- MENU HAMBURGER -->
+<div id="hamburgerMenu" class="hamburger-menu">
+  <ul>
+    <li id="aboutBtn">À propos</li>
+  </ul>
+</div>
+
+<!-- ECRAN À PROPOS -->
+<section class="about-screen" id="aboutScreen">
+  <div class="about-header">
+    <button class="back-btn">← Retour</button>
+    <h2>À propos du site</h2>
+  </div>
+  <div class="about-content">
+    <p>
+     Le site Lass PR est un voyage dans l’univers d’un enfant de Korhogo devenu symbole de courage et de persévérance. Ici, vous découvrirez son parcours, son œuvre « L’homme de Korhogo », ses exploits, ses images et ses citations inspirantes. Chaque page raconte comment la détermination et la volonté transforment les obstacles en force. Ce site est un hommage à sa vision et un appel à croire en vos rêves, à marcher avec audace et à transformer chaque difficulté en tremplin. Bienvenue dans l’univers de Lass PR, où une vie ordinaire devient source de lumière pour toute une génération.
+    </p>
+  </div>
+</section>
+
+
+<!-- ================= ECRAN PRINCIPAL ================= -->
+<div id="mainScreen">
+
+<section class="hero">
+  <div class="carousel3d">
+    <div class="carousel-track">
+      
+      <img src="https://image.noelshack.com/fichiers/2025/52/4/1766659010-screenshot-20250804-131639-2.jpg" alt="">
+      <img src="https://image.noelshack.com/fichiers/2025/52/4/1766672786-fb-img-1766662546449.jpg" alt="">
+      <img src="https://image.noelshack.com/fichiers/2025/52/4/1766672839-fb-img-1766662690684.jpg" alt="">
+      <img src="https://image.noelshack.com/fichiers/2025/52/4/1766672881-fb-img-1766662627291.jpg" alt="">
+      <img src="https://image.noelshack.com/fichiers/2025/52/4/1766672919-fb-img-1766662463845.jpg" alt="">
+      <img src="https://image.noelshack.com/fichiers/2025/52/4/1766672954-fb-img-1766662437363.jpg" alt="">
+    </div>
+  </div>
+  <div class="carousel-wrapper">
+  
+
+  <!-- LED subtils autour -->
+  <div class="led-wrapper">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Projecteur de mots synchronisés -->
+  <div class="carousel-theme">
+    <span data-theme="Courage">Courage</span>
+    <span data-theme="Persévérance">Persévérance</span>
+    <span data-theme="Force">Force</span>
+    <span data-theme="Vision">Vision</span>
+    <span data-theme="Inspiration">Inspiration</span>
+  </div>
+</div>
+</section>
+
+<div class="proverbe-container">
+  <div class="proverbe">« Celui qui marche avec courage n’a jamais de pas perdus. »</div>
+  <div class="proverbe-author">_Lacina Ouattara (Lass PR)_</div>
+</div>
+
+<section class="livre-section">
+  <div class="livre-title">L’homme de Korhogo</div>
+  <div class="livre-description">
+    L’homme de Korhogo n’est pas né dans les palais ni sous les projecteurs. Il a grandi dans la poussière du Nord, avec pour seule arme le courage et la détermination. Chaque pas qu’il a fait a construit un destin, chaque épreuve a forgé un homme debout. Découvrez l’histoire de Lacina Ouattara, alias Lass PR, un enfant du Nord devenu lumière pour toute une nation. Un récit de force, de passion et de persévérance qui ne vous laissera pas indifférent.
+  </div>
+
+  <div class="chapitres">
+    <div class="chapitre" data-chap="1">Chapitre 1</div>
+    <div class="chapitre" data-chap="2">Chapitre 2</div>
+    <div class="chapitre" data-chap="3">Chapitre 3</div>
+    <div class="chapitre" data-chap="4">Chapitre 4</div>
+    <div class="chapitre" data-chap="5">Chapitre 5</div>
+  </div>
+
+  <button class="gallery-btn">Voir la galerie</button>
+  <button class="citations-btn">Citations</button>
+</section>
+
+</div>
+
+<!-- ================= CHAPITRES ================= -->
+<section class="chapter-screen" id="screen1">
+  <div class="chapter-header">
+    <button class="back-btn">← Retour</button>
+    <h2 class="chapter-title">Chapitre 1</h2>
+  </div>
+  <p class="chapter-text">
+    
+    Korhogo, 21 juillet 1966. Sous le ciel ardent du nord ivoirien, dans la ville de Korhogo, naît un enfant destiné à marquer l'histoire politique de son pays. Son nom : Lacina Ouattara, plus tard connu sous le surnom de Lass PR. 
+
+Issu d'une famille modeste, son père était chauffeur de poids lourd, parcourant les routes poussiéreuses de la Côte d'Ivoire pour subvenir aux besoins de sa famille. Sa mère, femme au foyer, incarnait la douceur et la rigueur, transmettant à ses enfants l'amour du savoir et le sens du sacrifice. 
+
+Dans son quartier, la vie suivait le rythme du vent chaud et des appels à la prière. Lacina grandit pieds nus, comme la plupart des enfants de son âge, mais avec un regard déjà profond, qui semblait lire au-delà de l'horizon. Il fréquenta l'école publique avec sérieux, gravant ses leçons sur des ardoises usées, s'accrochant à chaque mot du maître comme à une corde vers l'avenir. 
+Il n’avait pas de cartable neuf, pas de livres en abondance, mais il avait une soif d’apprendre plus grande que la pauvreté qui l’entourait. Chaque soir, sous la lumière vacillante d’une lampe à pétrole, il relisait ses notes avec la certitude que le savoir pouvait briser les chaînes du destin. Là où beaucoup voyaient des limites, lui voyait des horizons. Il se répétait en silence que ses pas d’enfant, même hésitants, préparaient déjà la route d’un homme debout.
+Ses rêves n’étaient pas faits d’or ni de gloire, mais de dignité et de service. Il croyait que l’avenir n’appartenait pas à ceux qui avaient beaucoup, mais à ceux qui persistaient malgré peu. Et au fond de lui, une voix muette murmurait : “Un jour viendra où cette poussière qui colle à mes pieds deviendra le socle de mon histoire.”
+Ce qu’il n’avait pas en moyens, il le compensait en volonté. Quand les autres rangeaient leurs cahiers à la tombée du jour, lui gardait l’esprit ouvert comme une fenêtre sur l’inconnu. Il n’attendait pas que la chance frappe à sa porte : il fabriquait lui-même les portes, même avec des planches usées et des clous tordus. Chaque mot appris était une victoire silencieuse. Chaque difficulté, un entraînement pour la suite.
+Il comprit très tôt que la vie ne donne rien à ceux qui se contentent d’espérer. Elle ne s’incline que devant ceux qui avancent, même avec les genoux écorchés. Alors il avançait. Sans bruit. Sans plainte. Sans témoin. Il ne cherchait pas à briller, il cherchait à mériter sa lumière. Et cette lumière, il la construisait dans l’ombre.
+Parfois, il n'avait pas assez pour manger, mais il avait assez pour croire. Parfois, il n’avait pas la bonne tenue pour l’école, mais il avait la bonne posture du cœur. Et cela, aucun tissu ne pouvait l’égaler. Quand il marchait, ce n’est pas son corps qu’il entraînait : c’était son avenir qui apprenait à tenir debout.
+Il n’avait pas peur d’être seul, parce qu’il avait compris que la solitude n’est pas un désert pour ceux qui portent un feu intérieur. Il ne regardait pas ce qu’on ne lui avait pas donné. Il regardait ce qu’il pouvait bâtir avec ce qu’il lui restait. Là où d’autres voyaient un vide, il voyait un commencement. Là où d’autres se résignaient, il plantait une graine.
+Ce qu’il vivait n’était pas une faiblesse, c’était un entraînement.
+La pauvreté n’était pas une honte, c’était une forge.
+Le silence n’était pas un manque, c’était un langage.
+Et pendant que les jours passaient sans promesse apparente, quelque chose en lui prenait racine : une résistance faite de foi, une patience faite de fer, une ambition faite de poussière et de vérité. Il ne voulait pas seulement sortir de sa condition. Il voulait prouver qu’on peut naître sans bruit et faire du destin un écho.
+Un jour, il se jura que là où ses parents avaient dû s’arrêter, lui continuerait. Que là où les portes s’étaient fermées pour les siens, il les rouvrirait pour les autres. Il marcherait non pour fuir sa terre, mais pour la rendre fière. Il savait que les grandes histoires ne commencent pas dans les palais, mais dans les maisons sans fenêtres, dans les rues sans pavés, dans les cahiers sans couverture.
+Et chaque fois qu’il sentait le doute l’effleurer, il se rappelait que même un arbre né dans la sécheresse peut devenir ombre pour un peuple entier.
+Ce n’était pas encore visible.
+Mais c’était déjà écrit.
+
+À l'âge de 15 ans, pour alléger la charge familiale, il devint planton à la mairie de Korhogo. Chaque matin, balai en main, il nettoyait les couloirs poussiéreux de l'administration, humble dans la tâche, mais éveillé dans l'observation. Il écoutait les conversations des fonctionnaires, comprenait la mécanique du pouvoir local, et découvrait les subtilités de l'organisation publique. Ce poste banal était, pour lui, une école invisible. Le service devint vocation. 
+il décida de prendre sa part, sans se plaindre, sans demander d'applaudissements. Il savait que ce n’était pas son rôle, que ce n’était pas son âge — mais il le faisait par amour. Un amour silencieux, solide, qui ne se dit pas, mais qui se montre par les actes.
+C’est à cet instant qu’on comprit que Lass n’était pas un adolescent comme les autres.
+Il portait sur ses épaules des responsabilités d’adulte, mais gardait dans ses yeux l’éclat pur d’un cœur jeune, plein d’espoir et de feu sacré.
+Ce n’était pas la pauvreté qui l’avait rendu fort, c’était la noblesse de sa réponse face à cette pauvreté.
+Là où d’autres auraient baissé les bras ou cherché des raccourcis, lui choisissait la voie la plus droite, la plus digne, même si elle était la plus difficile.
+Il ne le disait pas, mais au fond de lui, il avait fait un pacte :
+“Tant que j’ai la force de marcher, personne ne portera ma croix à ma place.”
+Il ne rêvait pas encore de grandeur, mais il incarnait déjà la solidité, la fiabilité, le respect.
+Il était ce jeune dont les anciens disaient :
+“Celui-là, il ira loin.”
+Il se réveillait tôt, souvent avant le soleil, pas pour fuir la vie mais pour la construire.
+Chaque petit effort, chaque pas qu’il faisait, il le faisait avec l’idée qu’un jour, ça comptera.
+Il n’avait pas encore quitté Korhogo, mais dans sa tête, il préparait déjà le chemin.
+Un chemin où il n’y aurait pas de facilité, mais où il y aurait du sens.
+Lass n’avait pas besoin de grandes phrases pour impressionner.
+C’était sa manière de se comporter, de respecter, de se battre en silence, qui disait tout.
+Les gens autour de lui le ressentaient, sans parfois savoir pourquoi :
+Ce jeune-là n’est pas comme les autres.
+Il avait le cœur vaste, mais les épaules solides.
+Il ne se plaignait jamais, même quand il avait faim.
+Il ne trahissait jamais ses principes, même quand l’occasion de « faire vite » se présentait.
+Il croyait fermement à une chose :
+"Ce que tu fais dans l’ombre décidera de ce que tu deviendras à la lumière.”
+Et il avançait lentement, mais sûrement.
+Avec foi. Avec loyauté. Avec patience.
+Lass avait déjà l’élégance de ceux qui ont connu les tempêtes sans jamais se courber.
+Il avait appris à transformer la douleur en discipline, les obstacles en tremplins, le silence en réflexion.
+Chaque jour, il devenait un peu plus maître de lui-même.
+Il ne parlait jamais de ce qu’il endurait, mais cela se lisait dans ses gestes.
+Il savait faire passer la grandeur par l’humilité, et la force par la simplicité.
+Quand il marchait dans les rues de Korhogo, ce n’était pas juste un jeune parmi tant d’autres.
+Il marchait avec un pas lent, mais sûr. Avec un regard droit, mais doux.
+Il donnait l’impression que, même sans dire un mot, il portait déjà une mission.
+Il se disait parfois en silence :
+“Je ne sais pas encore où je vais, mais je sais que je n’ai pas le droit d’échouer.”
+Ce n’était pas l’ambition personnelle qui le poussait.
+C’était l’envie d’être utile, d’être un pilier, d’être une lumière pour ceux qui, autour de lui, avaient besoin d’espérer.
+Et surtout, il avait une conviction profonde :
+“Je suis peut-être né dans la simplicité, mais je suis né avec une âme royale.”
+Korhogo, pour lui, n’était pas qu’une ville.
+C’était une école à ciel ouvert, où chaque bruit, chaque odeur, chaque visage devenait une leçon.
+Le matin, quand le soleil se levait derrière les collines, les ruelles poussiéreuses s’animaient. Les femmes sortaient avec leurs bassines, portant sur la tête le poids du jour à venir. Les enfants, pieds nus, couraient après de vieux pneus, leurs rires perçant le silence matinal. Les anciens s’asseyaient à l’ombre des manguiers, le regard profond, prêts à livrer leurs histoires comme des trésors enfouis.
+Lass observait tout.
+Les mains ridées de sa mère qui préparaient le repas avec patience, comme si chaque grain de riz était une offrande. Les rides de son père, marquées par la route et les nuits passées à conduire son camion. Les voisins, certains résignés, d’autres combattants, mais tous liés par la même poussière rouge qui ne quittait jamais leurs pieds.
+Un soir, alors qu’il revenait de la mairie, sa mère lui dit doucement :
+— Mon fils, tu es encore jeune, mais tu portes déjà des fardeaux d’adulte.
+Lass baissa les yeux et répondit d’une voix calme :
+— Maman, ce n’est pas un fardeau. C’est une promesse.
+Elle le regarda longuement, puis sourit, comme si elle voyait en lui plus que l’enfant qu’il était.
+Le lendemain, en balayant les couloirs de l’administration, un fonctionnaire lui lança, moqueur :
+— Toi, petit, tu crois que le balai va t’amener loin ?
+Lass sourit sans répondre. Mais au fond de lui, il grava une phrase :
+« Ce n’est pas l’outil qui décide de ma destinée, c’est la manière dont je m’en sers. »
+Et chaque soir, quand il rentrait, fatigué mais digne, il levait les yeux vers le ciel.
+Il ne voyait pas seulement des étoiles.
+Il voyait des routes invisibles, des promesses lointaines, un avenir qu’il refusait d’abandonner.
+Dans son silence d’adolescent, il se faisait une promesse :
+« Un jour, cette poussière qui colle à mes pieds deviendra la lumière qui guidera les pas de tout un peuple. »
+Car il le savait déjà : on peut naître pauvre, mais on n’a pas le droit de mourir inutile.
+
+C'est durant cette période que le destin le mit sur la route de feu Kassoum Coulibaly, un transporteur influent et commerçant respecté. Touché par l'ardeur et la droiture du jeune Lacina, Kassoum décida de l'aider. Il devint un mentor bienveillant, un protecteur silencieux, ouvrant des portes que l'enfant n'aurait jamais imaginé franchir. 
+C’est chez Kassoum Coulibaly que Lass découvrit une grandeur différente, celle du partage profond et de la solidarité agissante. Une fois assis autour de la grande table familiale, il entendit des murmures : Daouda Soukpafolo était souvent présent. Originaire de Korhogo comme lui, Daouda avait déjà à un jeune âge pris la tête de sa fratrie après le décès de ses parents. Il gérait la petite entreprise familiale, assumait ses frères et sœurs, et incarnait l’exigence de servir — d’abord ses siens, puis sa communauté  .
+
+Kassoum ne leur enseignait pas avec des mots élevés, mais avec des actes : la table du repas servait à toute la communauté, riche ou pauvre. Tous mangeaient ensemble. Ce n’était pas un symbole, c’était une règle sacrée. Lass et Daouda, assis côte à côte ce soir-là, comprirent qu’il y avait une puissance dans l’humilité, une force dans le partage  .
+
+Lass regarda Daouda avec admiration. Le même garçon de Korhogo, durci par la perte, porté par la responsabilité. Il respira cette vérité nue :
+“Le pouvoir ne s’hérite pas. Il se mérite, dans le service silencieux.”
+
+Mais ce n’était pas encore fini. Peu après ce repas solennel, tout le groupe assista à un geste bouleversant : Kassoum offrit de réparer le plancher de l’école de Korhogo, et le chantier fut supervisé par Daouda avec chaque homme du village. Le lendemain, les rues de la ville étaient nivelées, les nids-de-poule comblés comme par prodige. C’est ainsi que l’entraide de l’ombre transforma une ville, une épreuve en espoir.
+Dans cette maison, Lass devint plus qu’un jeune déterminé :
+il devint un homme à l’écoute de ceux qui pensent que la grandeur n’est pas dans ce qu’on possède, mais dans ce qu’on donne.
+
+En 1992, grâce au soutien de Kassoum, Lacina quitta la terre rouge de Korhogo pour l'inconnu américain. Washington D.C. l'attendait. Là-bas, il n'y avait ni boubous ni marchés de quartier, mais un froid tranchant, des buildings métalliques, et un quotidien impitoyable. Il dormit d'abord sur le canapé d'un cousin, partageant un petit espace avec plusieurs compatriotes. Le jour, il était agent d'entretien dans un restaurant ; la nuit, il veillait dans les couloirs silencieux d'immeubles de bureaux. 
+
+Mais il ne lâcha rien. 
+Ce que peu savaient, c’est qu’en quittant Korhogo pour les rues froides de Washington, ce n’était pas un simple voyage qu’il entreprenait, c’était un pacte silencieux avec lui-même. Un pacte de loyauté envers sa terre natale. Il s’était promis de ne jamais trahir ses valeurs, de ne jamais se perdre, même dans un monde qui ne lui ressemblait pas.
+Les jours étaient rudes. Les nuits, encore plus. Mais dans ce silence glacé de l’exil, Lacina Ouattara portait dans son cœur le vacarme chaud de Korhogo, le souvenir des visages, la poussière rouge, les regards pleins d’espérance, les sourires fatigués des anciens qui rêvaient d’un avenir meilleur pour leurs enfants.
+Il n’était pas venu chercher une vie confortable. Il était venu chercher les clés d’un changement durable.
+Et pour cela, il acceptait tout.
+Les humiliations muettes.
+Les tâches ingrates.
+Les regards qui traversent comme s’il n’existait pas.
+Car il savait qu’un jour, la lumière intérieure parle plus fort que les titres affichés.
+Il observait les rues américaines non pas comme un touriste, mais comme un apprenant.
+Il regardait comment les hommes se parlaient, comment les services publics fonctionnaient, comment la justice s’exerçait.
+Et chaque détail, chaque système, chaque méthode était archivée dans sa mémoire.
+Pas pour copier, mais pour adapter un jour, avec sagesse et courage, au pays qu’il aimait.
+Quand d’autres cherchaient à fuir leurs origines, lui portait les siennes comme une médaille invisible.
+Il savait que la poussière de Korhogo ne l’avait pas sali : elle l’avait façonné.
+Et maintenant, dans les rues de Washington, c’était cette poussière qui lui servait de repère.
+Il rêvait. Mais pas à la manière de ceux qui rêvent pour oublier.
+Il rêvait pour agir. Il rêvait pour revenir. Il rêvait pour reconstruire.
+Il se voyait, un jour, à Korhogo, servant dignement ceux qui l’avaient vu partir sans bruit.
+Et pendant que la ville dormait, lui s’éveillait.
+Pas à pas. Page après page.
+Déjà, son esprit préparait le terrain.
+Déjà, sa vision se dessinait.
+Déjà, un futur leader murissait dans l’ombre, humblement, silencieusement, mais inévitablement.
+Mais malgré toutes ces pensées nobles et ces ambitions silencieuses, il n’oubliait jamais d’où il venait, ni pourquoi il était là. Il n’avait pas les habits de marque, ni les mots bien lissés des élites, mais il avait une chose que personne ne pouvait lui voler : la clarté de sa conscience. Il savait qu’il était en mission, une mission discrète mais sacrée.
+Et cette mission ne commençait pas par des discours. Elle commençait par la maîtrise de soi, par l’écoute des autres, par l’apprentissage du monde.
+Il comprit très vite que le savoir ne suffisait pas s’il ne s’accompagnait pas d’humilité. Il avait vu des diplômés arrogants tomber. Il avait vu des riches sans repères se perdre. Alors il se construisait autrement : dans le silence, dans l’observation, dans la foi.
+Lass PR ne voulait pas devenir important.
+Il voulait devenir nécessaire.
+Pas pour se faire applaudir, mais pour rendre service, là où personne ne voulait servir.
+Et tandis que d’autres se contentaient de raconter l’Amérique sur les réseaux, lui racontait l’Afrique dans sa tête, il reconstruisait mentalement les écoles de son quartier, imaginait des centres de formation pour les jeunes, rêvait de ponts entre les générations.
+Il vivait sobrement, mangeait peu, parlait rarement. Mais son cœur battait pour un peuple entier.
+Il était encore jeune, inconnu, effacé mais Dieu savait.
+Parfois, dans l’obscurité de ses longues nuits de veille, il pensait à son père, à sa mère, à son quartier. Il revoyait les visages fatigués des hommes debout dès l’aube, les femmes au pagne noué, le regard fort malgré les souffrances. Il entendait encore les cris des enfants courant dans la poussière, les chants des anciens au coin du feu. Tout cela le hantait, mais pas comme un fardeau. Comme un rappel. Un rappel de ce qu’il devait accomplir.
+Il se répétait souvent que tout ce qu’il apprenait là-bas, tout ce qu’il supportait, ne devait pas servir à briller pour lui-même. Mais à briller pour eux. Pour ceux qui n’ont pas eu la chance de partir, pour ceux qui espèrent encore, et pour ceux qui ont cessé d’espérer.
+Il gardait cette phrase au fond de lui : “Si tu oublies pourquoi tu es parti, tu perdras tout ce que tu es.”
+Alors il n’oubliait jamais.
+Il gardait les pieds dans la neige, mais la tête dans la poussière rouge.
+Il parlait doucement, mais rêvait bruyamment.
+Il ne disait rien, mais son silence construisait déjà des ponts.
+Et puis, un jour, il se leva avec une certitude nouvelle. Ce n’était pas suffisant d’observer. Il fallait maintenant comprendre. Il fallait se donner les moyens d’agir, d’expliquer, d’écrire, d’argumenter. Et pour cela, il n’y avait pas de raccourci. Il fallait apprendre la langue.
+Il apprit l'anglais à coups de dictionnaires usés, de films sous-titrés et de conversations maladroites. Il s'inscrivit à une formation en sécurité privée et, après des mois de labeur, décrocha sa licence de détective privé. Il devint rapidement un repère pour les Ivoiriens en exil. 
+
+Korhogo était loin, mais jamais oublié. 
+
+
+  </p>
+</section>
+  <section class="chapter-screen" id="screen2">
+  <div class="chapter-header">
+    <button class="back-btn">← Retour</button>
+    <h2 class="chapter-title">Chapitre 2</h2>
+  </div>
+  <p class="chapter-text">
+    Washington D.C., hiver 1992. Le froid mordait les os, le vent sifflait entre les buildings, mais Lacina Ouattara n’avait pas froid. Il n’était pas là pour chercher le confort, mais pour poursuivre un rêve. À l’opposé de sa terre natale, loin des senteurs de Korhogo et du bruissement des feuilles de karité, il foulait les trottoirs glacés de la capitale américaine avec une conviction enracinée : celle d’un homme qui sait pourquoi il marche.
+Tout était nouveau, inconnu, parfois hostile. Il fallait tout réapprendre. Le système, la langue, les codes, même la manière de survivre. Le jeune homme du Nord de la Côte d’Ivoire, fils de la terre et de la pudeur, devenait un homme en terre étrangère. Son anglais était hésitant, son avenir incertain, mais sa foi en Dieu et son amour pour sa patrie étaient inébranlables.
+Il faisait partie de cette vague d’Ivoiriens qui avaient quitté le pays, parfois par nécessité, souvent par conviction. La diaspora ivoirienne à Washington n’était pas vaste, mais elle était engagée. Et c’est au cœur de cette communauté qu’il allait se révéler. Il ne cherchait pas la lumière, il agissait dans l’ombre. Il écoutait plus qu’il ne parlait. Il observait plus qu’il ne commentait. Mais quand il s’exprimait, chaque mot portait du sens. Très vite, les anciens remarquèrent son calme, sa retenue, sa discipline. Il ne voulait rien, mais il méritait tout.
+Washington n’était pas un rêve américain pour Lass, c’était un combat quotidien. Il n’y débarqua ni avec fortune, ni avec repères, mais avec une détermination farouche : réussir sans trahir ses valeurs. Là-bas, il affronta le froid glacial, l’isolement, les journées sans repos. Il logeait à plusieurs dans de petites chambres modestes, loin du confort. Le matin très tôt, il partait au travail. Le soir très tard, il rentrait avec des courbatures, mais le sourire.
+Il ne lisait pas de livres, non. Sa connaissance, il la puisait dans les regards, dans les expériences, dans les discussions. Il écoutait les anciens, les immigrés, les frustrés, les rêveurs, les pères séparés de leurs enfants. Chaque parole lui enseignait quelque chose. Il observait le monde, silencieux, mais toujours en train d’apprendre.
+Il était employé dans un restaurant africain. Il lavait les assiettes, nettoyait la salle, parfois même il aidait à servir. Il ne se plaignait jamais. Il disait souvent :
+ “Je fais ce que j’ai à faire, dignement.”
+Ce mot — dignité — revenait souvent dans sa bouche. Il n’avait pas besoin de faire du bruit pour être respecté. Il n’avait pas de diplôme américain, pas de position officielle, mais ceux qui le croisaient savaient qu’il portait en lui quelque chose de grand.
+Dans la diaspora ivoirienne de Washington, on l’appelait souvent en cas de problème. Pas parce qu’il avait des solutions miracles, mais parce qu’il avait une écoute rare. Il savait calmer, rassurer, conseiller sans juger. Il avait ce don que peu de leaders ont : celui de faire sentir à chacun qu’il compte.
+Lass ne cherchait pas la lumière. Il marchait droit. Et c’est cette droiture silencieuse qui commençait à le faire remarquer.
+Dans cette atmosphère d’engagement et d’effervescence politique, il fit une rencontre décisive. Nasseneba Touré. Elle aussi originaire du Nord, elle avait quitté la Côte d’Ivoire pour ses études, mais elle portait dans son cœur l’amour du pays et la détermination d’une femme née pour servir. Ils se croisèrent lors d’une réunion informelle de jeunes Ivoiriens. Elle parlait de la femme africaine, de développement, de dignité. Lui parlait de justice, d’honneur, de loyauté. Ils lavaient les assiettes ensemble, servaient dans un petit restaurant pour joindre les deux bouts, partageaient des heures de silence, de labeur et de réflexion. Deux âmes parallèles, deux esprits en éveil.
+Leur lien n’était pas de l’ordre du superficiel. C’était un pacte tacite entre deux cœurs sincères. Ils savaient qu’ils n’étaient pas à Washington pour fuir, mais pour apprendre. Pour mieux revenir. Pour mieux construire. Ce n’était pas une histoire de hasard, c’était une histoire de destin.
+Le jeune Lacina devint un point d’ancrage dans la diaspora. Il coordonnait des rencontres, soutenait des frères en difficulté, conseillait sans juger. Dans le cercle du Rassemblement des Républicains (RDR), il devint une référence silencieuse. C’est dans ces moments d’action sans gloire que le général Abdoulaye Coulibaly le repéra.
+Le général, lui aussi en exil, avait le regard perçant des hommes qui ont traversé les tempêtes. Il vit en Lacina autre chose qu’un jeune engagé. Il vit un socle. Il l’observa, l’interrogea, puis l’adopta. Quelques semaines plus tard, il en parla au président Alassane Ouattara, alors exilé à Washington.
+"Président, il y a un jeune ici. Il est rare. Il est prêt."
+Le président demanda à le rencontrer. Une matinée sobre, dans un appartement modeste, changea la trajectoire de Lacina. Il n’essaya pas d’impressionner. Il dit la vérité. Il parla du pays, des jeunes, de l’Afrique en quête d’équilibre. Il parla avec le cœur, sans détour. Le président l’écouta longuement. Puis, se tournant vers le général, déclara :
+"Je veux qu’il soit avec moi."
+À partir de ce jour, il ne fut plus un membre de la diaspora. Il devint l’ombre du président. Non pas pour exister à sa place, mais pour veiller. Pour protéger, accompagner, comprendre. Il fut appelé Lass RDR. Ce surnom naquit dans les cercles intimes de la diaspora. Il en était fier, non pour l’apparat, mais pour la charge morale qu’il représentait. Être appelé ainsi, c’était porter la responsabilité du combat.
+Mais ce n’était que le début. Un soir, à Washington, après une longue nuit de prière et de méditation, il fit un rêve étrange. Il se vit au milieu d’une foule, non plus comme un militant, mais comme un repère. Les gens l’appelaient, non plus "Lass RDR", mais "Lass PR". Il se réveilla bouleversé. Il ne comprenait pas encore, mais il savait qu’un tournant approchait.
+Et le tournant arriva. Les années passèrent. La Côte d’Ivoire entama l’une des pages les plus complexes de son histoire. En 2010, l’élection présidentielle devint un moment décisif. Le RDR, après des années de lutte, remporta l’élection. Mais le pouvoir ne fut pas cédé. Le pays sombra dans une crise sans précédent. Des affrontements éclatèrent. Le camp du président élu dut s’installer à l’Hôtel du Golf, encerclé, menacé, mais déterminé.
+Lass PR, de retour en Côte d’Ivoire avant même la victoire officielle, se trouvait déjà sur place. Il n’était pas revenu pour célébrer. Il était revenu pour servir. Dans la tension, le chaos, il resta calme, loyal, présent. Il faisait partie de ceux qui, dans l’ombre, maintenaient la cohésion.
+Lorsque le président Alassane Ouattara prit enfin ses fonctions, après la résolution de la crise, Lass PR était là. Fidèle. Solide. L’homme qui avait veillé dans le silence, loin des projecteurs. L’homme de Washington, de la foi, de la constance.
+Lorsqu’il atterrit à Abidjan, après des années d’absence, il sentit l’air chaud caresser son visage. Il ferma les yeux. Il pensa à sa mère, à son père, à Korhogo. Il pensa aux heures passées à laver des assiettes, aux réunions dans des sous-sols, aux nuits blanches, aux promesses muettes. Il savait qu’il ne revenait pas pour lui. Il revenait pour le pays.
+Il descendit les marches de l’avion sans cérémonie. Mais chaque pas était un serment. Le serviteur silencieux entrait dans la lumière. Non pas pour briller, mais pour éclairer.
+Lass PR n’était plus un simple nom. C’était un symbole. Une trajectoire. Une leçon.
+Et ce n’était que le début.
+</p>
+</section>
+
+<section class="chapter-screen" id="screen3">
+  <div class="chapter-header">
+    <button class="back-btn">← Retour</button>
+    <h2 class="chapter-title">Chapitre 3</h2>
+  </div>
+  <p class="chapter-text">
+    Korhogo, fin 2010. Après près de deux décennies passées à l’étranger, Lacina Ouattara foule à nouveau la terre de ses origines. L’air sec, chargé de poussière, lui brûle les narines, mais chaque grain est une mémoire retrouvée. La ville n’est plus la même, et lui non plus. Pourtant, quelque chose d’intact persiste : un lien profond avec cette terre, ce peuple, cette histoire.
+
+À son arrivée, il n’y a pas de fanfare, pas de caméras. Juste des visages familiers, des regards chargés d’émotion, des étreintes silencieuses. Sa mère, les traits marqués par les années, l’attendait debout, fière et immobile comme un baobab. Ses frères, devenus adultes, lui sourient avec une discrète admiration. Les voisins murmurent son nom comme une promesse revenue au pays.
+
+Très vite, Lass reprend ses marques. Il revisite les ruelles de son enfance, la vieille maison en banco, les manguiers aux abords de l’école. Il s’assoit sur les bancs de pierre, discute avec les anciens, écoute les jeunes. Chaque coin de rue lui raconte une histoire qu’il croyait oubliée. Les douleurs de la ville résonnent en lui : les écoles délabrées, l’eau qui manque, les attentes qui s’allongent.
+
+Il ne revient pas pour chercher la lumière. Il revient pour se reconnecter. Pour comprendre les besoins, les silences, les attentes. Il participe à des réunions communautaires, s’implique dans des activités locales, visite les écoles, les centres de santé, les marchés. Il ne promet rien, mais il écoute tout.
+
+Peu à peu, son retour prend la forme d’un engagement concret. Lacina aide à réhabiliter une école primaire dans son quartier, finance l’achat de bancs et de tableaux. Il organise des causeries éducatives, sensibilise les jeunes à l’importance des études, partage son parcours sans fard. Il parle de ses échecs comme de ses réussites, insiste sur la discipline, la persévérance, le respect.
+
+Des jeunes viennent le voir. Certains veulent partir, comme lui autrefois. D’autres cherchent à rester, mais ne savent comment avancer. Il devient, sans discours ni stratégie, une figure d’appui. Non pas un sauveur, mais un repère. Il initie des petits projets économiques, soutient des femmes dans la transformation de produits agricoles, encourage les coopératives à se structurer. Il donne peu, mais donne juste.
+
+Le lien avec Korhogo se renforce. Lass ne vit pas dans une grande maison ni derrière des grilles. Il marche dans les quartiers, discute à la nuit tombée, partage des repas sous les porches. Il veut comprendre les douleurs réelles, au-delà des rapports et des statistiques. Il veut construire à partir du sol, pas des hauteurs.
+
+Il commence aussi à dialoguer avec les chefs traditionnels, les guides religieux, les associations locales. Il ne cherche pas à convaincre, mais à apprendre. Il sait que pour espérer transformer une communauté, il faut d’abord l’écouter dans ses douleurs et ses espoirs. Et il écoute.
+
+Lass comprend rapidement que la reconstruction d’un pays ne passe pas uniquement par les institutions, mais par la réconciliation des cœurs. Il s’investit dans des initiatives culturelles, soutient la réhabilitation d’un foyer pour jeunes filles, participe à des festivals locaux. Partout où il passe, il parle de paix, de solidarité, d’avenir. Pas en slogan, mais en acte.
+
+Sa mère l’observe, souvent en silence. Elle sait ce qu’il porte. Elle sait aussi ce que cela coûte. Elle prie encore, comme aux premiers jours, pour que la flamme ne vacille pas. Pour que son fils reste fidèle à cette terre qui l’a forgé.
+
+Korhogo, début 2011. Lacina Ouattara n’est pas encore une figure nationale. Il est un homme revenu chez lui, les mains ouvertes, le cœur disponible. Il ne cherche pas à régner, mais à reconstruire. Il ne veut pas conquérir, mais servir. Il ne revient pas pour être reconnu. Il revient pour être utile.
+
+Et dans chaque regard croisé, il lit une attente. Celle d’un avenir qu’il faudra, pas à pas, bâtir ensemble.
+
+Le 1er février 2014, la terre trembla dans le cœur de Lass PR.
+El Hadj Tiorlo Ouattara, son père, son repère, son premier modèle, s’éteignait . Ce n’était pas seulement la perte d’un père, c’était la chute d’un pilier. Un homme droit, profondément respecté, discret mais immense.
+À la maison familiale, les pas s’enchaînaient. On venait de tout le pays. Ministres, autorités, guides religieux, jeunes anonymes, anciens camarades de route Et puis, comme une promesse silencieuse de respect ultime, le Président de la République en personne franchit le seuil pour présenter ses condoléances. Aucun protocole, juste la reconnaissance d’un homme envers un autre.
+
+Dans le regard de Lass PR, on pouvait lire la gratitude mêlée au vertige. Il savait que quelque chose venait de changer.
+On ne perd pas un père : on hérite d’une mission.
+
+Mais ce deuil ne s’arrêta pas aux frontières ivoiriennes.
+Le 16 mars 2014, soit quarante jours après le décès, la diaspora ivoirienne de Washington DC organisa une cérémonie d’hommage d’une profondeur rare.
+Malgré le froid de la capitale américaine, l’émotion brûlait les cœurs. L’ambassadeur Daouda Diabaté était là. Des centaines de compatriotes, d’imams, d’amis, de simples citoyens aussi.
+Chacun disait un mot, une prière, un souvenir.
+Ils parlaient d’un homme qui, même sans les projecteurs, avait su illuminer la vie des autres par sa foi, sa parole sobre, sa main tendue.
+
+Lass PR se tenait droit. Il n’avait pas besoin de pleurer : son silence portait déjà mille larmes.
+Ce soir-là, il se rendit compte qu’il n’était plus tout à fait un fils.
+Il était devenu l’héritier d’une droiture. L’héritier d’un nom qui se transmet non par le sang, mais par l’exemple.
+Et dans l’ombre de cette perte, il fit le serment le plus profond de sa vie :
+"Je te promets, papa Tant que mes jambes tiendront debout, je porterai ton nom avec honneur. Et je servirai. Non pas pour être vu. Mais pour mériter ta mémoire."
+Ce fut peut-être, sans que personne ne le sache, le début d’un nouveau Lass.
+Celui qui marche non plus pour lui seul, mais pour un père, un peuple et une promesse.
+
+Après la cérémonie, Lass PR ne rentra pas tout de suite.
+Il resta dehors. Seul. Sous le ciel glacé de Washington, un ciel vide d’étoiles mais plein de signes pour ceux qui savent regarder.
+Il se rappela chaque parole de son père, chaque silence aussi. Ces silences pleins de dignité, ces silences qui en disaient plus qu’un discours politique.
+C’était comme si dans le silence de ce deuil, un feu venait de naître en lui.
+Un feu discret. Mais inextinguible.
+
+Il comprit alors que certaines douleurs ne sont pas là pour nous détruire, mais pour nous révéler.
+Il n’avait plus besoin de reconnaissance, ni de titres, ni de félicitations.
+Ce qu’il cherchait désormais, c’était le sens. Le sens de chaque pas. De chaque mot. De chaque action.
+
+Et ce sens, il le trouva dans le regard de ceux qu’il avait croisés durant toutes ces années : les jeunes étudiants ivoiriens perdus dans les rues de DC, les anciens exilés rêvant de retour, les femmes de ménage silencieuses, les enfants déracinés qui cherchaient un exemple.
+Il savait désormais pourquoi il était là.
+Pourquoi il devait tenir bon.
+Pourquoi il ne devait jamais trahir ni fléchir.
+Parce qu’un nom, c’est un phare. Et lui devait être ce phare, pour ceux qui cherchent la rive.
+
+Il rentra chez lui cette nuit-là, le cœur lourd, mais la colonne droite.
+Ce n’était pas une fin.
+C’était le commencement d’une mission intérieure, invisible aux yeux des foules, mais connue de Celui qui voit tout.
+
+Et quelque part, dans le silence du ciel, il crut entendre une voix douce lui dire :
+"Mon fils, va et sois une lumière."
+Dans les jours qui suivirent, Lass PR ne parla presque pas.
+Ce n'était pas du silence par faiblesse. C'était le calme des hommes qui comprennent que désormais, ils ne vivent plus pour eux seuls.
+Quelque chose en lui avait changé.
+Il n'était plus uniquement le garçon de Korhogo, ni même l’homme de Washington.
+Il était devenu un trait d’union entre les générations. Un lien entre les valeurs anciennes et les responsabilités nouvelles.
+Le poids de la douleur l’avait ancré. La foi l’avait redressé. L’héritage l’avait élevé.
+Il n’attendait plus que les choses changent.
+Il allait en être l’artisan.
+Et dans son cœur, il gardait ces deux phrases comme un rappel quotidien :
+« Tu es le fils d’un homme digne. Tu n’as pas le droit d’échouer. »
+« Tu es l’espoir de ceux qu’on ne voit pas, mais qui rêvent en silence. »
+Alors il releva la tête. Plus question de douter.
+Son regard était désormais tourné vers l’avenir.
+Et cet avenir, il comptait bien le bâtir avec honnêteté, loyauté et audace.
+C’est ainsi qu’après les larmes vint la vision.
+Et que dans le deuil naquit une destinée.
+Il n’y avait pas de public. Pas de caméra.
+Juste lui. Et Dieu.
+Dans la chambre silencieuse où il méditait chaque nuit, Lass PR se leva, fit ses ablutions, et s’agenouilla.
+Pas pour se plaindre.
+Mais pour rendre grâce.
+Car il avait compris : même le malheur peut être un appel du ciel.
+Les mots qu’il prononça dans cette prière silencieuse n’ont jamais été entendus par personne.
+Mais ce qu’il y a dit, il l’a tenu. Jusqu’à aujourd’hui.
+Il promit de défendre les valeurs de son père, même lorsque le monde serait sourd.
+Il promit de tendre la main, même lorsqu’on lui tournerait le dos.
+Il promit de ne jamais fléchir, même lorsque le combat serait dur.
+Il promit de servir sans attendre d’être applaudi.
+Et de pardonner, sans oublier.
+C’était là le serment de l’invisible, celui qui n’a pas besoin de serment écrit, parce qu’il est gravé dans l’âme.
+À cet instant précis, quelque chose se brisa en lui.
+Mais ce n’était pas de la faiblesse.
+C’était l’égo qui tombait, pour laisser place à l’homme de mission.
+
+</p>
+</section>
+  <section class="chapter-screen" id="screen4">
+  <div class="chapter-header">
+    <button class="back-btn">← Retour</button>
+    <h2 class="chapter-title">Chapitre 4</h2>
+  </div>
+  <p class="chapter-text">
+    Korhogo, 2023. Les souvenirs du retour en 2011 sont encore frais dans l’esprit de Lass PR, mais ce qui se prépare cette fois est d’une toute autre envergure. Il ne revient pas pour conseiller dans l’ombre ou pour coordonner à distance. Il revient chez lui, pour s’adresser directement à son peuple. Pour prendre la terre à pleines mains, parler leur langue, marcher sur leurs traces, et bâtir à leurs côtés. 
+
+Lorsque le Président Alassane Ouattara annonce sa candidature aux élections municipales à Korhogo, c’est toute la ville qui s’embrase d’une ferveur presque sacrée. Les quartiers s’illuminent de banderoles, de chants, de danses, de cortèges. Les jeunes sillonnent la ville à moto, klaxons hurlants, drapeaux en main. Les femmes chantent : 
+
+« Lass PR, fils du Nord, voix du Poro, l’homme de la promesse tenue ! »
+
+Il n’est pas parachuté. Il est le pays. Il est l’enfant du quartier qui marchait pieds nus vers l’école. Il connaît chaque ruelle, chaque arbre, chaque vie. Il a grandi avec la poussière dans les yeux et les rêves dans le ventre, et aujourd’hui, il revient les mains pleines de solutions. 
+
+Il y avait chez lui une manière d’être qui ne s’enseignait pas dans les écoles de politique. Une manière de marcher lentement dans les rues, de s’arrêter devant les vendeuses de charbon, de saluer les enfants par leurs prénoms, de demander aux anciens s’ils avaient mangé. Lass PR ne faisait pas campagne. Il vivait une mission. Là où certains prenaient la parole pour convaincre, lui parlait pour rassembler. Il ne levait pas la voix, mais sa voix portait. Parce qu’elle venait de loin. D’un vécu. D’un vrai.
+
+Dans les villages les plus reculés, on racontait son histoire comme une légende moderne. “C’est lui le garçon de Korhogo ? Celui qui a lavé des assiettes à Washington ? Celui qui a perdu son père et n’a jamais baissé les bras ?” Et quand il arrivait, même sans micro, même sans estrade, le silence se faisait. Il parlait avec le cœur : “Je ne suis pas venu vous promettre le ciel. Je suis venu marcher à vos côtés sur cette terre.” Des femmes pleuraient. Des jeunes levaient le poing. Un ancien lui dit un jour : “Tu n’es pas notre espoir, tu es notre mémoire.” Et cette phrase le bouleversa. Car tout son combat, c’était cela : ne pas trahir la mémoire des siens, de son père, des anciens de Korhogo, des oubliés de la République.
+
+À travers cette campagne, il ne voulait pas prendre le pouvoir. Il voulait rendre au peuple sa voix. Là où les autres voyaient des chiffres, il voyait des visages. Là où les autres cherchaient des votes, lui cherchait des âmes à relever.
+
+Sa campagne est à son image : authentique, humaine, enracinée. Pas de tentes climatisées, pas de discours de façade. Il choisit les marchés, les causeries sous les manguiers, les réunions improvisées à la nuit tombée. Il serre les mains, regarde dans les yeux, écoute les douleurs, promet ce qu’il sait pouvoir faire — et il fait. 
+« On ne vient pas mentir aux siens. On vient bâtir avec eux. » 
+Il entend les cris des jeunes désœuvrés, voit les écoles à moitié effondrées, les dispensaires sans médicaments, les mères épuisées qui continuent de croire. Alors il agit. Il finance la réhabilitation de salles de classe, offre des milliers de kits scolaires, distribue du matériel agricole, relance les coopératives féminines, et s’engage à construire une nouvelle mairie moderne, à l’image du Korhogo qu’il rêve. 
+Le 27 août 2023, lors d’une cérémonie à l’espace Obali, des milliers de femmes, conduites par la députée Madjara Coulibaly, lui réitèrent leur soutien total. L’émotion est vive. Le 31 août, une parade géante embrase la ville, suivie d’un meeting final sur la Place de l’Indépendance, en présence de figures majeures du RHDP comme Fidèle Sarassoro et Mamadou Sangafowa Coulibaly. 
+Fidèle Sarassoro n’était pas simplement présent ce jour-là en tant que cadre du parti. Sa présence portait un poids particulier. C’est un homme dont la parole ne se gaspille pas et dont la loyauté n’est pas à vendre. Dans les cercles du pouvoir, on le décrit souvent comme un pilier silencieux, un artisan de l’ombre, un bâtisseur de stabilité dans les moments où tout vacille. Sa trajectoire est celle de ceux qui n’ont pas eu besoin de crier pour exister, ni de s’imposer pour compter. Il est de ces rares hommes dont le respect ne vient pas du titre, mais de l’allure morale.
+Quand il parle de quelqu’un, ce n’est jamais par convenance. Quand il se déplace, ce n’est jamais pour la forme. Le voir aux côtés de Lass, ce jour-là, c’était plus qu’un soutien politique : c’était une reconnaissance claire d’un homme à un autre. Une manière de dire sans le dire : « Cet engagement mérite d’être accompagné. Cette vision mérite d’être portée. »
+Dans les coulisses de la République, on le surnomme parfois « le ciment calme ». Parce qu’il sait assembler sans brusquer, apaiser sans s’effacer, décider sans écraser. Son regard posé sur Korhogo, ce jour-là, n’était pas un simple regard d’observateur. C’était celui d’un témoin conscient qu’une page importante était en train de s’écrire.
+Son respect pour Lass ne s’est jamais exprimé dans les micros, mais dans les gestes subtils, les présences discrètes, les mots pesés. Il connaît la valeur des hommes de terrain. Il sait reconnaître ceux qui portent une cause avec sincérité. Et ce jour-là, sa présence fut un signal fort : l’histoire qui s’écrivait à Korhogo n’était pas une parenthèse locale, mais un chapitre national.
+
+
+Puis vient le 2 septembre 2023. Une date désormais gravée dans la mémoire de Korhogo. Ce jour-là, le peuple répond massivement. Les femmes ferment leurs marchés, les jeunes accourent des quartiers, les anciens viennent, béquilles à la main, glisser leur bulletin dans l’urne. Résultat : Lass PR est élu avec une participation record de 55 %, du jamais vu depuis les indépendances, et un score de 92,66 % des voix. Une victoire historique, une légitimité éclatante. 
+Ce fut un moment suspendu dans le temps.
+Un de ces rares instants où l’histoire prend la voix du peuple et l’inscrit dans les livres, sans en effacer l’émotion.
+La victoire de Lass PR n’était pas seulement celle d’un homme, mais celle d’une génération, d’une région, d’un peuple longtemps relégué à l’arrière-plan.
+Elle disait tout haut ce que beaucoup avaient murmuré dans le silence pendant des années :
+“Oui, c’est possible.”
+ Ce soir-là, lorsque le Conseil d’État confirma définitivement sa victoire, la ville vibrait encore de chants, de danses et d’embrassades. Mais alors que les cris de joie montaient vers le ciel, lui, Lass PR, s’éclipsa discrètement. Il n’alla ni fêter, ni parler aux caméras, ni serrer les mains des officiels. Son premier pas fut un pas de mémoire.
+Il fit ouvrir la route du mausolée où repose feu Amadou Gon Coulibaly. Aucun cortège tapageur. Aucun tambour. Juste la nuit, la poussière, et un homme qui marche vers son histoire.
+Le trajet se fit dans un silence sacré. Dans la voiture, il ne parlait pas. Ses yeux regardaient loin, comme s’ils cherchaient une présence invisible. Arrivé sur les lieux, il descendit sans escorte. Le vent de Korhogo était lourd et calme, comme si même la nuit retenait son souffle.
+Face à la tombe de son frère d’âme, il s’arrêta. Il posa sa main sur la pierre froide, baissa légèrement la tête, et sa voix, grave et contenue, s’éleva dans un murmure :
+« Cher grand frère, cette victoire est la tienne. Merci d’avoir contribué à faire de moi ce que je suis. Puisse Allah Azawadjal te faire miséricorde et pardonner tes fautes. »
+Mais derrière ces mots simples, il y avait toute une vie partagée. Amadou Gon n’avait jamais été pour lui un simple aîné politique. Il avait été le confident, le conseiller silencieux, le frère qui relève quand personne ne voit. Il lui avait appris à ne pas courir après le pouvoir, mais après le sens. À préférer la droiture aux raccourcis. À rester humble, même quand le monde regarde.
+Et ce soir-là, devant sa tombe, tous leurs souvenirs revinrent : leurs discussions nocturnes, leurs silences pleins de confiance, leurs fardeaux portés ensemble. Il se revoyait à ses côtés, apprenant par l’exemple qu’un homme n’est grand que lorsqu’il se souvient de ceux qui l’ont précédé.
+Lass PR s’agenouilla un instant. Ce n’était pas un geste de façade, mais celui d’un cadet qui vient rendre compte. Il resta là, les yeux fermés, comme s’il écoutait une réponse que seul son cœur pouvait entendre. Puis, à voix basse, il ajouta :
+« Grand frère, je continuerai l’œuvre. Tant que je respirerai, je marcherai avec ce que tu m’as transmis. Cette victoire n’est pas la mienne. Elle est la tienne, et celle de tous ceux qui ne sont plus là pour la voir. »
+Une larme discrète coula, rapide comme un secret. Il se releva lentement. Dans la nuit, il n’y avait ni prière publique, ni applaudissement, ni témoin. Mais quelque chose venait de se sceller : un serment silencieux, un passage de flambeau, une fidélité qui ne mourra pas.
+Quand il quitta le mausolée, le ciel paraissait plus lourd, mais son cœur plus clair. La foule fêtait un élu. Lui venait de saluer un guide. Et dans l’invisible, on aurait dit que l’âme d’Amadou Gon marchait encore à ses côtés.
+
+Partout, les larmes coulaient.
+Pas de tristesse, mais de reconnaissance.
+De mémoire.
+De gratitude.
+On pleurait non pas parce que Lass avait gagné, mais parce qu’il n’avait pas trahi.
+Il était resté lui-même.
+Du premier pas dans les ruelles de Washington au dernier mot prononcé sur les terres rouges de Korhogo, il avait porté ses valeurs comme d’autres portent un flambeau : sans jamais le laisser s’éteindre.
+Il aurait pu s’asseoir, savourer, se féliciter.
+Mais il n’en fit rien.
+Car au fond, il n’a jamais couru après la victoire.
+Il a toujours couru après le sens.
+Et cette victoire, aussi éclatante soit-elle, n’était pour lui qu’un appel plus grand, plus profond, plus exigeant.
+Il savait que le peuple ne l’avait pas élu pour qu’il soit visible, mais pour qu’il soit utile.
+Il savait que derrière chaque “félicitations”, il y avait une attente muette, un regard d’enfant, une douleur d’ancien, un appel du pays profond.
+Alors, il se leva.
+Non pas pour parader, mais pour travailler.
+Il serra les mains, reprit la route, visita les écoles délabrées, s’assit dans les dispensaires oubliés, écouta les paysans, les enseignants, les mères, les jeunes.
+Il leur dit, les yeux dans les yeux :
+« Ce que je vous ai promis, ce n’était pas un discours. C’était un pacte. »
+Et chaque jour qui passait, il transformait ce pacte en actions concrètes.
+Pas à pas.
+Brique par brique.
+Sans bruit, mais avec détermination.
+Il ne gouvernait pas du haut d’un bureau.
+Il gouvernait au rythme des pas, au souffle des rues, au battement du cœur populaire.
+Son agenda n’était pas dicté par l’agitation médiatique, mais par la réalité du terrain.
+Et partout où il allait, on ne l’appelait pas “Monsieur”.
+On l’appelait “Lass”.
+Parce qu’il n’était pas devenu un homme au-dessus.
+Il était resté un homme parmi.
+Mais il ne s’arrête pas là. Ce combat municipal, il le mène en parallèle de ses fonctions nationales. Depuis janvier 2019, il est conseiller technique à la présidence de la République, rôle qu’il assume avec rigueur. Il est ce pont entre Abidjan et Korhogo, entre les grands dossiers de la Nation et les souffrances silencieuses des territoires. Il conseille, oriente, propose, agit. 
+
+Certains le voyaient à Abobo, d’autres dans un ministère. Mais lui, il a choisi la fidélité plutôt que la stratégie. Quand on lui demandait pourquoi Korhogo, il répondait sans hésiter : 
+« Je ne vais pas là où la stratégie m’impose. Je vais là où le cœur me mène. Et mon cœur bat pour Korhogo. » 
+Et ce cœur, la ville l’a senti battre fort. Dans les mains serrées, dans les infrastructures relancées, dans les discours simples mais vrais. Les enfants crient son nom. Les mamans l’embrassent comme un fils. Les jeunes lui demandent conseil, ou juste une présence. Il incarne le lien, la proximité, la promesse tenue. 
+
+Cette campagne, pour Lass PR, n’a pas été une conquête électorale. Elle a été une déclaration d’amour. Une lettre ouverte à sa ville, à ses origines, à son destin. Un acte de foi. Une promesse d’avenir. 
+
+Et c’est à Korhogo, dans cette ville de poussière et de lumière, que l’homme devenu figure nationale choisit de redevenir simplement “Lass”, le fils du quartier. Là où tout a commencé. Là où tout recommence.
+On aurait pu croire que sa lumière avait commencé à briller seulement en 2023, mais ceux qui regardent avec le cœur savent que Lass PR n’a pas attendu une élection pour devenir un symbole. Déjà en 2021, son nom résonnait comme celui d’un homme d’impact, de constance et d’âme.
+Le dimanche 05 décembre 2021, à Abidjan, lors d’une cérémonie organisée par le Recor Elohim Group — structure engagée dans le sondage, l’événementiel et les valeurs républicaines — une reconnaissance silencieuse mais immense s’est matérialisée : Ouattara Lacina, dit Lass PR, fut élu Homme de l’Année. La distinction ne venait pas d’un parti, ni d’un calcul politique, mais d’une observation lucide : cet homme servait avant d’être élu, agissait avant d’être célébré, inspirait avant même de porter une écharpe officielle.
+Ce jour-là, en présence du Colonel-major Diarrassouba Bakary, chef d’état-major particulier du président Alassane Ouattara, les regards n’étaient pas tournés vers un candidat, mais vers un repère. Et quand son nom fut prononcé, ce ne fut pas un tonnerre d’applaudissements qui marqua l’instant, mais une évidence silencieuse : on ne couronne pas un homme comme lui, on constate ce qu’il est déjà.
+Même en 2021, avant que les urnes ne scandent son nom, Lass PR marchait déjà avec la posture de ceux qui n’attendent pas le pouvoir pour servir. Il était ce trait d’union entre l’action et l’humilité, entre l’avenir et la fidélité, entre la parole donnée et la promesse tenue. On ne l’avait pas choisi parce qu’il parlait fort, mais parce qu’il agissait sans bruit. On ne l’avait pas distingué parce qu’il cherchait la lumière, mais parce qu’il éclairait sans même le vouloir.
+Ce titre d’Homme de l’année n’était pas un trophée : c’était un signe. Un signe que le pays voyait, dans l’ombre, ce que d’autres n’avaient pas encore compris. Un signe qu’avant même de conquérir Korhogo, il avait déjà conquis les consciences. Un signe que sa destinée ne s’écrivait pas à partir de 2023, mais bien avant, dans cette cohérence rare entre ce qu’il pense, ce qu’il fait et ce qu’il incarne.
+Et ceux qui étaient présents ce soir-là l’ont su sans qu’il le dise : ce n’était pas une fin. C’était le début d’un appel plus grand. Une étape écrite bien avant la victoire, comme une préface à ce que l’histoire s’apprêtait à confirmer.
+
+  </p>
+</section>
+
+<section class="chapter-screen" id="screen5">
+  <div class="chapter-header">
+    <button class="back-btn">← Retour</button>
+    <h2 class="chapter-title">Chapitre 5</h2>
+  </div>
+  <p class="chapter-text">
+    Korhogo, 2025. Le soleil se couche lentement sur la savane, couvrant la ville d’une lumière d’or, presque sacrée. Assis dans la cour de sa maison, Lacina Ouattara, plus connu sous le nom de Lass PR, contemple l’horizon avec un mélange de paix et de gratitude.
+
+Il n’est plus seulement un militant de l’ombre, un stratège de la diaspora, ni même un simple bâtisseur local. Il est aujourd’hui député-maire de Korhogo, et conseiller technique à la Présidence de la République de Côte d’Ivoire. Une double fonction qui, loin de l’éloigner du peuple, l’a rapproché de ses aspirations profondes : servir avec cœur et humilité.
+
+La ville, autrefois endormie par les blessures du passé, est en pleine transformation. Les écoles réhabilitées, les routes modernisées, les centres de santé rénovés, les coopératives féminines renforcées : tout cela porte sa marque. Mais ce que Lass PR a le plus changé, c’est l’état d’esprit de son peuple.
+
+À Korhogo, on ne subit plus le destin : on le construit.
+
+Sa générosité est devenue légendaire. Lass PR ne donne pas seulement des dons matériels, mais du temps, de l’écoute, de l’énergie. Il visite les familles endeuillées , répond aux jeunes désespérés sans promesse irréalisable, soutient les agriculteurs, les artisans, les femmes commerçantes avec une constance admirable. Chaque geste a du sens. Chaque action porte une vision.
+
+Et cette vision, il l’a forgée depuis ses années d’adolescence, en balayant les couloirs de la mairie de Korhogo, jusqu’à son exil aux États-Unis, où il a survécu aux nuits glacées de Washington avec pour seul carburant : l’espoir d’un avenir meilleur pour les siens.
+
+Aujourd’hui, il est à la fois le fils de la terre et l’homme de la République. Il agit localement tout en influençant des décisions nationales. Il est le lien entre Korhogo et Abidjan, entre la base et le sommet, entre les voix silencieuses et le pouvoir.
+Il n’est pas un maire de façade. Il est un homme de terrain, un homme de chair, un homme de cœur.
+Et la population le lui rend bien.
+Mais si elle l’aime autant, ce n’est pas à cause de ses discours ni de ses habits. C’est parce qu’elle sait qu’il est l’un des leurs, sans tricherie, sans barrière.
+Chez lui, les portes ne sont jamais vraiment fermées.
+Les jours de fête, la maison devient un village.
+Les marmites fument du matin jusqu’à la nuit, les sacs de riz s'empilent, les bœufs sont partagés, les sourires circulent. On ne distingue plus les proches des inconnus, les riches des pauvres.
+Tout le monde est accueilli. Tout le monde est respecté.
+Des femmes venues des hameaux les plus reculés repartent avec des vivres.
+Des vieillards au dos voûté reçoivent un mot doux, un regard sincère, une aide discrète.
+Des enfants qu’il ne connaît même pas repartent avec des habits neufs et le cœur plein d’espoir.
+Mais ce qu’il donne va bien au-delà des vivres.
+Il donne du temps.
+Il écoute. Il s’assied. Il pose des questions.
+Il ne regarde jamais sa montre quand quelqu’un lui raconte sa peine.
+Il y a quelque chose de rare dans sa façon d’être présent.
+Pas seulement physiquement, mais émotionnellement.
+Il fait sentir aux gens qu’ils comptent.
+Pas pour une élection.
+Mais pour la vie.
+Certains disent que la grandeur d’un homme ne se mesure pas à ses titres, mais à ceux qui l’entourent les jours ordinaires.
+Et à Korhogo, les jours ordinaires chez Lass PR ressemblent à des jours de fête.
+Parce qu’il sait que dans ce pays où beaucoup ont connu l’oubli, la présence est déjà un acte de gouvernance.
+Quand une mère seule vient frapper à sa porte, il ne demande ni son origine, ni ses papiers, ni pour qui elle a voté.
+Il tend l’oreille, tend la main, et parfois même tend le bras pour porter lui-même le sac qu’elle ne peut plus soulever.
+
+Les jours de pluie, on le voit marcher dans la boue avec les habitants.
+Les jours de soleil, il partage l’ombre d’un manguier avec les anciens du quartier.
+Il n’a pas oublié d’où il vient. Et c’est pour ça qu’on lui fait confiance.
+
+Ce lien qu’il entretient avec la population ne se mesure pas en bulletins de vote, mais en prières murmurées par les vieilles femmes, en sourires d’enfants croisés au marché, en larmes discrètes versées lors d’un décès où il est toujours présent.
+
+À Korhogo, tout le monde sait que Lass PR n’est pas simplement “le maire”.
+Il est un visage familier, un repère, un frère.
+On ne se sent pas petit devant lui, on se sent existant.
+
+Ce n’est pas de la politique.
+C’est de l’humanité en mouvement.
+
+Et cette humanité, il la cultive comme on cultive la terre :
+avec patience, respect, et une foi inébranlable dans le pouvoir du bien.
+
+Il croit que chaque vie a de la valeur.
+Et que chaque main tendue mérite une réponse, même discrète.
+
+Alors il agit dans le silence, souvent à l’abri des projecteurs.
+Un appel passé pour sauver une scolarité,
+un geste anonyme pour relancer un commerce en difficulté,
+une visite surprise chez une veuve oubliée.
+
+Il ne fait pas ça pour être vu.
+Il le fait parce que ça le définit.
+
+Dans les quartiers de Korhogo, son nom est souvent prononcé à voix basse  pas par peur, mais par respect.
+Parce qu’on sait qu’il n’a jamais changé, même quand les responsabilités sont devenues plus lourdes.
+Lass PR est resté le même : proche, sincère, accessible.
+Les jeunes, surtout, voient en lui plus qu’un élu.
+Ils voient un exemple vivant.
+Lui qui n’a pas eu de raccourci,
+lui qui a gravi la vie à mains nues,
+leur montre chaque jour qu’on peut réussir sans trahir, s’élever sans piétiner, diriger sans s’éloigner.
+
+Et cette génération qui doute, cette jeunesse en quête de repères, trouve en lui un modèle sans artifices.
+
+Car il ne donne pas seulement des infrastructures,
+il donne de l’espoir.
+
+Et dans un monde qui va vite et oublie souvent l’essentiel,
+cet homme-là nous rappelle que le vrai pouvoir n’est pas de commander
+mais d’aimer.
+
+Lorsqu’il traverse les quartiers à pied, les enfants courent vers lui. Les femmes l’appellent affectueusement « notre maire ». Les jeunes le surnomment « tonton PR ». Il n’est pas une figure distante. Il est un proche, un repère, une force tranquille.
+
+Il aurait pu choisir de s’installer à Abobo, comme beaucoup le prédisaient. Mais il a fait un autre choix. Un choix de fidélité. Un choix d’ancrage. Il a dit non à la politique de confort, et oui à la politique de conviction.
+
+« Je suis né ici. J’ai grandi ici. Et tant que je vivrai, je bâtirai ici. », confie-t-il souvent aux jeunes leaders de Korhogo.
+
+En tant que député-maire, il travaille sans relâche à moderniser la gouvernance locale, créer des passerelles entre les générations, et faire de Korhogo un pôle d’excellence du nord ivoirien. En tant que conseiller technique du Président de la République, il veille à ce que la voix du nord, la voix des oubliés, la voix des sans-voix ne soit jamais négligée.
+
+Mais ce qu’il espère laisser, bien au-delà des titres et des mandats, c’est une inspiration. Un message gravé dans les esprits : on peut venir de loin, très loin, et devenir un pilier de son pays, sans trahir ses racines ni oublier ses promesses.
+Lass n’était plus seulement un nom murmuré dans les quartiers rouges du Nord. Un jour, dans le cœur vibrant d’Abidjan, son visage apparut sur la carrosserie d’un gbaka. Pas sur une affiche officielle, pas dans un bâtiment d’État, mais sur ce symbole brut et populaire de la rue ivoirienne. Là où ne figurent que ceux qui dépassent les frontières de leur ville pour entrer dans l’imaginaire d’un peuple entier.
+Abidjan ne colle pas un visage sur un gbaka par hasard. La rue n’affiche que ceux qu’elle a choisis. Ceux qu’elle ressent. Ceux qui l’ont marquée. Et voir son portrait rouler au milieu des klaxons, des embouteillages et des cris des apprentis, c’était une vérité éclatante : il n’avait pas seulement touché Korhogo. Il avait marqué la Côte d’Ivoire tout entière.
+Ce n’était pas un décor. C’était un message. Là où les vitrines de la capitale reflètent les puissants du moment, les gbakas, eux, révèlent les véritables repères du peuple. Et ce jour-là, au milieu du bitume, son image avançait comme un étendard silencieux. Sans slogan, sans micro, sans mise en scène. Juste un visage porté par la rue, la vraie.
+Ce n’était pas de la politique. C’était de la reconnaissance populaire. Pas imposée. Pas achetée. Offerte.
+Abidjan l’avait adopté à sa manière, à sa hauteur, avec son langage propre : celui du symbole. Quand un visage apparaît sur un gbaka, ce n’est pas une décoration, c’est un verdict. Cela veut dire : « Cet homme n’appartient plus seulement à sa ville. Il appartient au pays. »
+Ce jour-là, sans qu’il ne dise un mot, les rues ont parlé pour lui.
+
+Il aimait les animaux, comme pour rappeler qu’au-delà des charges et des responsabilités, il restait cet homme de nature et de simplicité, proche de la vie sous toutes ses formes. Mais son amour le plus profond était pour les hommes et les femmes de sa terre, qu’il servait avec un dévouement inlassable.
+Parmi ses œuvres marquantes, il fit jaillir l’eau dans un quartier oublié : Mongaha. Là où des générations avaient connu la soif et la corvée, il fit construire un forage. Le jour de l’inauguration, en présence des autorités et de la population rassemblée, l’eau pure jaillit de la terre comme une bénédiction. Les applaudissements, les chants et les larmes de joie disaient tout : cet homme avait transformé une promesse en réalité.
+Dans les quartiers et les villages, sa voix résonnait comme un hymne de loyauté et d’espérance. Chaque fois qu’il parlait du Président de la République, c’était avec respect et ferveur. Il célébrait ses grandes réalisations, persuadé qu’elles étaient les fondations d’une Côte d’Ivoire encore plus rayonnante. On le voyait dans les cortèges officiels, au côté du Chef de l’État, arborant fièrement une casquette simple où trois lettres suffisaient à dire toute sa fidélité : ADO.
+Mais il ne se contentait pas de marcher auprès des puissants, il marchait aussi avec son peuple. À Korhogo, il organisait des tournois de football au nom du Président et de la Première Dame. Ces événements, plus que des compétitions, devenaient des fêtes populaires où la jeunesse se retrouvait unie, portée par le sport et par l’espoir d’un avenir meilleur.
+Son image franchit bientôt les frontières. On le vit même à Toulouse, aux côtés de la Première Dame, lors de l’inauguration de l’Airbus A330-900 d’Air Côte d’Ivoire. Parmi les géants de la nation, aux côtés du général Abdoulaye Coulibaly, il se tenait droit, comme l’un des leurs. Ce jour-là, beaucoup comprirent qu’il n’était plus seulement un fils de Korhogo, mais un témoin privilégié de l’ascension de tout un pays.
+Il avait donné à Korhogo un tournoi à la hauteur de sa vision : le tournoi Alassane Ouattara. Ce n’était pas seulement du football, c’était un acte de foi, un hymne à la jeunesse, une promesse de grandeur pour une ville trop longtemps reléguée à l’ombre.
+Le jour de la grande finale, le stade Amadou-Gon-Coulibaly vibra comme jamais. Plus de vingt mille âmes se serrèrent dans les gradins, chaque siège occupé, chaque allée remplie, chaque regard tourné vers la pelouse. La ville entière semblait s’être donnée rendez-vous là, comme si l’histoire s’écrivait ce soir-là, sous les projecteurs. On disait que jamais, en Côte d’Ivoire, un tournoi de ce genre n’avait attiré autant de monde.
+Quand les équipes firent leur entrée sur le terrain, la clameur fut telle qu’on aurait cru que la terre elle-même tremblait sous les pieds des supporters. Les tambours résonnaient comme des battements de cœur, les chants montaient comme une prière collective. Ce n’était plus seulement un match : c’était une communion.
+Et parce que sa vision allait toujours au-delà du sport, il invita les plus grandes voix du pays. Stars de la musique, figures des médias, légendes du football, tous répondirent présent. Après la finale, la pelouse devint une scène et le stade un temple de lumière. Les artistes enflammaient la foule, les projecteurs découpaient la nuit, et Korhogo tout entière vibrait comme une capitale.
+Dans la marée humaine, son visage se distinguait. Pas dans une tribune inaccessible, mais au milieu des siens, serrant des mains, échangeant des sourires, portant la même émotion que chacun. C’était là toute sa force : être à la fois organisateur et frère, bâtisseur et fils du peuple.
+Cette nuit-là, Korhogo écrivit une légende. On dira aux générations futures qu’il y eut un jour où un simple tournoi devint plus qu’une compétition : un cri d’unité, une fête d’espérance, une démonstration de ce qu’un homme de vision pouvait offrir à son peuple. Le stade AGC, rempli à craquer, devint ce soir-là un symbole : quand la jeunesse est rassemblée et que la passion rencontre la loyauté, aucune ville n’est petite, aucune limite n’est infranchissable.
+Et quand les lumières s’éteignirent, il resta dans les mémoires non seulement un tournoi, mais un moment sacré. Le moment où Korhogo, par sa ferveur et son unité, prouva qu’elle pouvait porter le nom d’un Président dans la gloire et inscrire son propre destin dans la légende.
+
+Au-delà des ballons, des cortèges et des foules, il avait un autre combat, plus grand encore : celui de la paix. Dans ses discours, dans ses vidéos, dans chaque rencontre avec la jeunesse ou les anciens, il revenait toujours sur ce mot simple et puissant. La paix.
+Pour lui, c’était plus qu’un slogan, c’était une conviction intime. Il savait que sans elle, aucun développement n’était possible, aucun avenir ne pouvait s’écrire. Alors il en parlait partout : dans les quartiers populaires où les jeunes se cherchaient un repère, dans les cérémonies politiques où il rappelait que l’unité valait mieux que la division, jusque sur les réseaux sociaux où ses vidéos devenaient des appels vibrants à l’entente et à la fraternité.
+Sa voix résonnait comme un rappel : “La paix n’est pas une option. La paix est notre richesse. C’est la clé de nos lendemains, la racine de nos victoires.” Et chaque fois qu’il prononçait ces mots, il ne les disait pas seulement comme un homme politique, mais comme un frère, un fils convaincu que ce trésor devait être protégé à tout prix.
+Son attachement au Président de la République était plus qu’une fidélité politique : c’était une foi, une conviction profonde. Dans chacun de ses discours, dans ses vidéos, dans ses conversations les plus simples, son nom revenait toujours, comme une source d’inspiration. Pour lui, Alassane Ouattara n’était pas seulement un Chef d’État, il était l’architecte d’une nation nouvelle, l’exemple vivant qu’un homme peut transformer un pays par la vision, la rigueur et l’amour du peuple. Et parce qu’il voyait en lui un modèle, il en parlait avec un enthousiasme sincère, presque filial. Chaque phrase, chaque geste de sa part devenait un hommage au Président, comme pour rappeler que sa propre marche s’inscrivait dans la grande marche d’une Côte d’Ivoire en renaissance.
+Lass PR est devenu une école de courage pour toute une génération. Une preuve vivante que le pouvoir n’a de sens que s’il est au service du peuple.
+
+Ce soir-là, alors que le vent de Korhogo caresse les feuilles du manguier dans sa cour, il ferme les yeux un instant. Il pense à son père, chauffeur de poids lourd, à sa mère, infatigable femme de foi, à ses frères devenus des piliers, et à tous ceux qui l’ont soutenu dans le silence.
+
+Et dans ce silence, il entend les battements d’un peuple qui l’aime. D’un peuple qui marche désormais avec fierté.
+
+L’homme de Korhogo, c’est l’histoire d’un fils de la terre qui n’a jamais trahi son sol.
+C’est l’histoire d’un serviteur devenu symbole.
+C’est l’histoire d’un homme ordinaire, au destin extraordinaire, qui a su transformer la poussière de l’enfance en lumière pour toute une ville.
+
+Et ce n’est pas la fin. Ce n’est que le début.
+
+      </p>
+</section>
+  
+  <!-- ================= GALERIE ================= -->
+<section class="gallery-screen" id="galleryScreen">
+  <div class="gallery-header">
+    <button class="back-btn">← Retour</button>
+    <h2 class="chapter-title">Galerie</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662767-fb-img-1766662676323.jpg"><p>« Le courage ouvre toutes les portes. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662801-fb-img-1766662656152.jpg"><p>« Celui qui croit, avance. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662816-fb-img-1766662643435.jpg"><p>« La persévérance est lumière. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662831-fb-img-1766662637567.jpg"><p>« Un pas à la fois fait le chemin. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662847-fb-img-1766662627291.jpg"><p>« Celui qui ose gagne. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662863-fb-img-1766662619373.jpg"><p>« Le silence forge l’esprit. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662883-fb-img-1766662538623.jpg"><p>« Chaque effort a sa récompense. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662899-fb-img-1766662531362.jpg"><p>« La foi crée des miracles. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662916-fb-img-1766662491691.jpg"><p>« La grandeur commence dans le cœur. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662938-fb-img-1766662471014.jpg"><p>« La patience transforme tout. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662958-fb-img-1766662449885.jpg"><p>« L’humilité est force. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766662976-fb-img-1766662437363.jpg"><p>« L’espoir guide chaque pas. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766663211-fb-img-1766663200745.jpg"><p>« La vie récompense l’audace. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766663225-fb-img-1766663193017.jpg"><p>« La détermination crée la lumière. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766663239-fb-img-1766663185327.jpg"><p>« Le courage est contagieux. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/4/1766663256-fb-img-1766663099508.jpg"><p>« La grandeur est un choix. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766834389-fb-img-1766834359296.jpg"><p>« Quand le courage guide tes pas, tout devient possible. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766834426-fb-img-1766834304238.jpg"><p>« La grandeur ne se mesure pas à la richesse, mais à l’impact. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766834452-fb-img-1766834203694.jpg"><p>«
+Lass PR montre que la foi et le travail sculptent le destin.      »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766834483-fb-img-1766834271812.jpg"><p>« Dans chaque sourire et chaque acte, il y a un message pour le monde : persévérer. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766834507-fb-img-1766834252345.jpg"><p>«Un cœur déterminé peut déplacer des montagnes.»</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766834714-photo-1756984611.jpeg"><p>« Les limites existent seulement dans l’esprit. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766834530-fb-img-1766834188589.jpg"><p>« Ce que tu fais aujourd’hui crée ton demain. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766834570-fb-img-1766662707990.jpg"><p>« Quand tu tombes sept fois, l’important est de se relever huit fois. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766834589-fb-img-1766664354835.jpg"><p>« Chaque difficulté est une occasion de devenir plus fort. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766835615-fb-img-1766835016496.jpg"><p>« Celui qui ne tente rien n’a rien. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766835587-fb-img-1766835062440.jpg"><p>« Chaque effort est une pierre sur le chemin du succès. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766835568-fb-img-1766835069051.jpg"><p>« Qui sème le courage récolte la gloire. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766835546-fb-img-1766835080167.jpg"><p>« Les grandes eaux commencent par de petites gouttes. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766835526-fb-img-1766835102433.jpg"><p>« Même le plus long des voyages commence par un pas. »</p></div>
+    <div class="gallery-card"><img src="https://image.noelshack.com/fichiers/2025/52/6/1766835505-fb-img-1766835119603.jpg"><p>« L’ombre n’existe que là où il y a lumière. »</p></div>
+  </div>
+</section>
+
+<!-- ================= CITATIONS ================= -->
+<section class="citation-screen" id="citationScreen">
+  <div class="citation-header">
+    <button class="back-btn">← Retour</button>
+    <h2 class="chapter-title">Citations</h2>
+  </div>
+  <div class="citation-grid">
+    <div class="citation-card"><p>« La persévérance est le début de tout succès. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« Chaque jour est une nouvelle chance. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« L’action crée le chemin. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« Le courage est contagieux. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« La discipline est liberté. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« Chaque pas compte, même le plus petit. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« L’humilité est la vraie grandeur. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« Croire en soi est le premier pas. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« La patience transforme l’ordinaire en extraordinaire. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« L’espoir est une lumière intérieure. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« L’audace ouvre toutes les portes. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« Les rêves demandent du courage. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« L’action vaut mieux que les mots. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« La vie récompense les audacieux. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« La force est dans la constance. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« Le savoir est une lumière infinie. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« L’optimisme attire le succès. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« Le respect est la clé de tout. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« La vérité est libératrice. »</p><div class="author">- Lass PR</div></div>
+    <div class="citation-card"><p>« Le changement commence en soi. »</p><div class="author">- Lass PR</div></div>
+  </div>
+</section>
+<!-- BOUTON RESEAUX -->
+<button class="reseaux-btn">Réseaux</button>
+
+<!-- ECRAN RESEAUX -->
+<section class="reseaux-screen" id="reseauxScreen">
+  <div class="reseaux-header">
+    <button class="back-btn">← Retour</button>
+    <h2>Réseaux de Lass PR</h2>
+  </div>
+  <div class="reseaux-content">
+    <a href="https://www.tiktok.com/@lacinaouattaraofficiel?_r=1&_t=ZS-92W6dgPYlQD" target="_blank" class="reseaux-card">
+      <img src="https://img.icons8.com/?size=100&id=fdfLpA6fsXN2&format=png&color=000000" alt="TikTok">
+      <p>TikTok</p>
+    </a>
+    <a href="https://www.facebook.com/share/17wGCGTNNa/" target="_blank" class="reseaux-card">
+      <img src="https://img.icons8.com/?size=100&id=118497&format=png&color=000000" alt="Facebook">
+      <p>Facebook</p>
+    </a>
+  </div>
+</section>
+
+
+<script>
+/* ================= CAROUSEL 3D ================= */
+const track = document.querySelector('.carousel-track');
+const slides = Array.from(track.children);
+const slideCount = slides.length;
+let currentIndex = 0;
+function arrangeSlides(){
+  const angle = 360 / slideCount;
+  slides.forEach((slide,i)=>{
+    const rotation = angle*i;
+    slide.style.transform = `rotateY(${rotation}deg) translateZ(650px)`;
+    slide.style.opacity="1";
+  });
+}
+arrangeSlides();
+function rotateCarousel(){
+  currentIndex=(currentIndex+1)%slideCount;
+  const angle = 360/slideCount;
+  track.style.transform = `translateZ(-650px) rotateY(${-angle*currentIndex}deg)`;
+}
+setInterval(rotateCarousel,6000);
+/* ================= HAMBURGER MENU ================= */
+const menuBars = document.querySelector('.menu-bars');
+const hamburgerMenu = document.getElementById('hamburgerMenu');
+menuBars.addEventListener('click', ()=>{
+  if(hamburgerMenu.style.left === '0px'){
+    hamburgerMenu.style.left = '-250px';
+  } else {
+    hamburgerMenu.style.left = '0px';
+  }
+});
+
+/* ================= BOUTON À PROPOS ================= */
+const aboutBtn = document.getElementById('aboutBtn');
+const aboutScreen = document.getElementById('aboutScreen');
+
+aboutBtn.addEventListener('click', ()=>{
+  hamburgerMenu.style.left = '-250px'; // cache le menu
+  mainScreen.style.display = 'none';
+  chapterScreens.forEach(s=>s.classList.remove('active'));
+  galleryScreen.classList.remove('active');
+  citationScreen.classList.remove('active');
+  aboutScreen.classList.add('active');
+  window.scrollTo(0,0);
+});
+
+/* ================= BOUTON RETOUR DANS À PROPOS ================= */
+aboutScreen.querySelector('.back-btn').addEventListener('click', ()=>{
+  aboutScreen.classList.remove('active');
+  mainScreen.style.display = 'block';
+});
+
+
+/* ================= CHAPITRES ================= */
+const chapitres = document.querySelectorAll('.chapitre');
+const chapterScreens = document.querySelectorAll('.chapter-screen');
+const mainScreen = document.getElementById('mainScreen');
+chapitres.forEach(chap=>{
+  chap.addEventListener('click',()=>{
+    const chapId='screen'+chap.dataset.chap;
+    mainScreen.style.display='none';
+    chapterScreens.forEach(s=>s.classList.remove('active'));
+    document.getElementById(chapId).classList.add('active');
+    window.scrollTo(0,0);
+  });
+});
+
+/* ================= BOUTONS RETOUR ================= */
+document.querySelectorAll('.back-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    chapterScreens.forEach(s=>s.classList.remove('active'));
+    galleryScreen.classList.remove('active');
+    citationScreen.classList.remove('active');
+    mainScreen.style.display='block';
+    window.scrollTo(0,0);
+  });
+});
+
+/* ================= GALERIE ================= */
+const galleryBtn=document.querySelector('.gallery-btn');
+const galleryScreen=document.getElementById('galleryScreen');
+galleryBtn.addEventListener('click',()=>{
+  chapterScreens.forEach(s=>s.classList.remove('active'));
+  citationScreen.classList.remove('active');
+  mainScreen.style.display='none';
+  galleryScreen.classList.add('active');
+  window.scrollTo(0,0);
+});
+
+
+/* ================= CITATIONS ================= */
+const citationBtn=document.querySelector('.citations-btn');
+const citationScreen=document.getElementById('citationScreen');
+citationBtn.addEventListener('click',()=>{
+  chapterScreens.forEach(s=>s.classList.remove('active'));
+  galleryScreen.classList.remove('active');
+  mainScreen.style.display='none';
+  citationScreen.classList.add('active');
+  window.scrollTo(0,0);
+});
+/* ================= BOUTON RESEAUX ================= */
+const reseauxBtn = document.querySelector('.reseaux-btn');
+const reseauxScreen = document.getElementById('reseauxScreen');
+
+reseauxBtn.addEventListener('click', ()=>{
+  mainScreen.style.display='none';
+  chapterScreens.forEach(s=>s.classList.remove('active'));
+  galleryScreen.classList.remove('active');
+  citationScreen.classList.remove('active');
+  aboutScreen.classList.remove('active');
+  reseauxScreen.classList.add('active');
+  window.scrollTo(0,0);
+});
+
+/* ================= BOUTON RETOUR DANS RESEAUX ================= */
+reseauxScreen.querySelector('.back-btn').addEventListener('click', ()=>{
+  reseauxScreen.classList.remove('active');
+  mainScreen.style.display='block';
+});
+  
+
+
+
+</script>
+
+</body>
+</html>
